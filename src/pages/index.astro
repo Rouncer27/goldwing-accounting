@@ -46,5 +46,9 @@ const {
   <PageHero data={homePage.pageHero} />
   <HeroContent data={homePage.heroContent} />
   <Services data={homePage.services} />
-  {homePage.latestArticle.displayLatestArticle ? <LatestArticle /> : null}
+  {
+    homePage.latestArticle.displayLatestArticle ? (
+      <LatestArticle random />
+    ) : null
+  }
 </Layout>

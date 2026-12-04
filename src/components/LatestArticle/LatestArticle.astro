@@ -5,6 +5,9 @@ import "./latestArticle.scss";
 import Button from "../shared/Button.astro";
 import Headline from "../shared/Headline.astro";
 
+// random: show a random post from the 10 most recent on each visit
+const { random = false } = Astro.props;
+
 const response = await fetch(`${import.meta.env.WPGRAPHQL_URL}`, {
   method: "POST",
   headers: {
@@ -13,7 +16,7 @@ const response = await fetch(`${import.meta.env.WPGRAPHQL_URL}`, {
   body: JSON.stringify({
     query: `
         query postsQuery {
-            posts(first: 1) {
+            posts(first: ${random ? 10 : 1}) {
                 nodes {
                     uri
                     slug
@@ -39,41 +42,70 @@ const response = await fetch(`${import.meta.env.WPGRAPHQL_URL}`, {
 });
 
 const { data } = await response.json();
-const post = data.posts.nodes[0];
-
-const featuredImageSrc = post.postFields.featuredImage?.node?.sourceUrl;
-const featuredImageAlt = post.postFields.featuredImage?.node?.altText || "";
+const posts = data.posts.nodes;
 ---
 
-<div class="latest-news">
-  <Wrapper>
-    <div class="latest-news-image">
-      <Image
-        src={featuredImageSrc}
-        alt={featuredImageAlt}
-        format="webp"
-        widths={[800, 1200, 1600, 2000]}
-        sizes="100vw"
-        loading="eager"
-        inferSize={true}
-      />
-    </div>
-    <div class="latest-news-content">
-      <div class="latest-news-content-banner">
-        <Headline ele="h2" hlstyle="three">News + Resources</Headline>
+<div class="latest-news-group">
+  {
+    posts.map((post, index) => (
+      // Newest post is shown by default (no JS / search engines)
+      <div class="latest-news" data-latest-news-item hidden={index !== 0}>
+        <Wrapper>
+          <div class="latest-news-image">
+            <Image
+              src={post.postFields.featuredImage?.node?.sourceUrl}
+              alt={post.postFields.featuredImage?.node?.altText || ""}
+              format="webp"
+              widths={[800, 1200, 1600, 2000]}
+              sizes="100vw"
+              loading="lazy"
+              inferSize={true}
+            />
+          </div>
+          <div class="latest-news-content">
+            <div class="latest-news-content-banner">
+              <Headline ele="h2" hlstyle="three">
+                News + Resources
+              </Headline>
+            </div>
+            <div class="latest-news-content-title">
+              <Headline ele="h3" hlstyle="four">
+                {post.title}
+              </Headline>
+            </div>
+            <div
+              class="latest-news-content-excerpt"
+              set:html={post.postFields.excerpt}
+            />
+            <div class="latest-news-content-link">
+              <Button
+                ele="a"
+                btnstyle="two"
+                href={`/news-resources/${post.slug}`}
+              >
+                Read More
+              </Button>
+            </div>
+          </div>
+        </Wrapper>
       </div>
-      <div class="latest-news-content-title">
-        <Headline ele="h3" hlstyle="four">{post.title}</Headline>
-      </div>
-      <div
-        class="latest-news-content-excerpt"
-        set:html={post.postFields.excerpt}
-      />
-      <div class="latest-news-content-link">
-        <Button ele="a" btnstyle="two" href={`/news-resources/${post.slug}`}
-          >Read More</Button
-        >
-      </div>
-    </div>
-  </Wrapper>
+    ))
+  }
+
+  {
+    random && posts.length > 1 && (
+      <script is:inline>
+        // Runs before this section is painted, so there's no flash of the wrong post
+        (function () {
+          var items = document.currentScript.parentElement.querySelectorAll(
+            "[data-latest-news-item]",
+          );
+          var pick = Math.floor(Math.random() * items.length);
+          items.forEach(function (item, i) {
+            item.hidden = i !== pick;
+          });
+        })();
+      </script>
+    )
+  }
 </div>
