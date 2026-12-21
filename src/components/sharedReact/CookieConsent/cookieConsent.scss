@@ -17,6 +17,7 @@
 
 .cookie-banner-container {
   position: relative;
+  display: block !important;
 
   .cookie-banner-overlay {
     position: fixed;
