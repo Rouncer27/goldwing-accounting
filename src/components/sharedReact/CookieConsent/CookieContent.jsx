@@ -34,7 +34,7 @@ const CookieConsent = () => {
             We use cookies to make your experience even better and to analyze
             our website traffic. By clicking "Accept", you consent to our use of
             cookies. To learn more, see our{" "}
-            <a className="" href="/privacy">
+            <a className="" href="/privacy-policy/">
               Privacy Policy.
             </a>
           </p>
