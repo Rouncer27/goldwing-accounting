@@ -28,7 +28,7 @@ const CookieConsent = () => {
     <div
       className={`${cookies === "granted" || cookies === "denied" ? "hidden" : ""} cookie-banner-wrapper`}
     >
-      <div id="cookie-banner" className={`cookie-banner-container`}>
+      <div className={`cookie-banner-container`}>
         <div className="cookie-banner-container-wrapper">
           <p className="">
             We use cookies to make your experience even better and to analyze
