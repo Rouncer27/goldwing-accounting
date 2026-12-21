@@ -47,21 +47,21 @@
 
   p {
     @extend .p-one;
-    color: $accentColor;
+    color: $whiteColor;
   }
 
   a {
     @extend .p-one;
-    color: $accentColor;
+     color: $whiteColor;
 
     &:hover {
-      color: $whiteColor;
+      color: $primaryColor;
     }
   }
 
   button {
     @extend .btn;
-    @extend .btn-one;
+    @extend .btn-two;
     margin-bottom: 2.5rem;
 
     @media (min-width: 768px) {
