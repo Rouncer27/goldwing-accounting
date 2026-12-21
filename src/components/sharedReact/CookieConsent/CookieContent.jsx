@@ -56,4 +56,4 @@ const CookieConsent = () => {
   return banner;
 };
 
-export default CookieConsen
+export default CookieConsent
